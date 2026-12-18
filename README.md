@@ -2,8 +2,8 @@
 
 so yeah this is my first real project. just a small local note app i made for windows because i wanted smth simple that saves on my pc, no account or cloud stuff needed
 
-![light](screenshots/light.png)
-![dark](screenshots/dark.png)
+<img width="1366" height="702" alt="Screenshot 2026-12-18 233911" src="https://github.com/user-attachments/assets/037c53d1-a4ad-40c8-8895-6abb3648346c" />
+<img width="1366" height="702" alt="Screenshot 2026-12-18 233937" src="https://github.com/user-attachments/assets/2b7e64a6-d285-46f5-babc-bddac4dcf5f7" />
 
 ## stuff it has rn
 - saves everything locally automatically
