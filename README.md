@@ -1,35 +1,43 @@
 # bubblenote
 
-so yeah this is my first real project. just a small local note app i made for windows because i wanted smth simple that saves on my pc, no account or cloud stuff needed
+small local note app i made for windows because i wanted smth fast that saves on my pc, no account or cloud needed. somehow still under 1 mb zipped even after v2.0.0
 
-<img width="1366" height="702" alt="Screenshot 2026-12-18 233911" src="https://github.com/user-attachments/assets/037c53d1-a4ad-40c8-8895-6abb3648346c" />
-<img width="1366" height="702" alt="Screenshot 2026-12-18 233937" src="https://github.com/user-attachments/assets/2b7e64a6-d285-46f5-babc-bddac4dcf5f7" />
+<img width="1366" height="724" alt="Screenshot 2026-12-19 150212" src="https://github.com/user-attachments/assets/0fcbd59a-c294-4f65-9557-90fe30d92637" />
+<img width="1366" height="728" alt="Screenshot 2026-12-19 150414" src="https://github.com/user-attachments/assets/3fe2e1fa-5b21-41c7-8868-9ca5742cb750" />
+<img width="1366" height="641" alt="Screenshot 2026-12-19 150328" src="https://github.com/user-attachments/assets/92ae24b1-8b20-41a0-9991-6ca420061613" />
+
+
 
 ## stuff it has rn
-- saves everything locally automatically
-- folders (inbox, personal, work or make ur own), pinned notes, trash and tags
-- formatting toolbar + markdown shortcuts (`#`, `-`, `1.`, `>`, `[]` + space)
-- drag & drop `.md` files to import
-- quick search with `ctrl+k`
-- dark / light mode, focus mode
+- **bubble mode** - compact always-on-top floating window for quick notes while doing other stuff
+- **system tray** - optional close-to-tray so it stays ready without keeping a big window open
+- **local .md vault** - saves locally by default, or pick a real folder in settings to store notes as plain `.md` files (easy to back up or drop into drive/onedrive if u want sync)
+- **daily notes** - `ctrl+d` opens today's note (`YYYY-MM-DD`) in the Daily folder
+- **wiki links & images** - type `[[` to link other notes, `ctrl+v` to paste screenshots directly
+- folders (inbox, personal, work, daily or make ur own), pin notes, trash, tags, task counter
+- toolbar + markdown shortcuts (`#`, `-`, `1.`, `>`, `[]` + space) and drag & drop `.md` import
+- quick search / command palette (`ctrl+k`), back/forward nav, focus mode, light & dark mode
 
 ## download
-grab `bubblenote-v1.0.0-win64.zip` from the [releases](../../releases) page on the right
+grab `bubblenote-v2.0.0-win64.zip` from the [releases](../../releases) page on the right
 
 make sure u extract all files into the same folder, keep `resources.neu` next to the `.exe` or it wont run
 
-windows might show a smartscreen warning since the exe isnt signed, just click more info -> run anyway
+windows might show a smartscreen warn![Uploading Screenshot 2026-12-19 150212.png…]()
+ing since the exe isnt signed, just click more info -> run anyway
 
 ## shortcuts
 - `Ctrl + K` - command palette / search
+- `Ctrl + D` - daily note
 - `Ctrl + N` - new note
 - `Ctrl + Shift + F` - focus mode
 - `Ctrl + \` - toggle sidebar
 - `Ctrl + Shift + L` - toggle theme
-- `Ctrl + Enter` - exit code / quote
+- `Alt + ← / →` - back / forward
+- `[[` / `Ctrl + V` - link note / paste screenshot
 
 ## mac & linux?
-honestly idk how to bring this over to mac or linux yet lol, still messing around trying to figure that out. so just win64 for now
+honestly idk how to package or test it on mac and linux yet lol, still messing around trying to figure that out. so just win64 for now
 
 ## btw
-not uploading the source code here, just the app build. prob still has some small bugs since its literally my first project, if smth breaks just open an issue and ill check it when i can
+not uploading the source code here, just the builds. prob still has a few small bugs here and there, if smth breaks just open an issue and ill check it when i can
