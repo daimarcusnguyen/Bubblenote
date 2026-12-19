@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bubblenote</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Cpath d='M9 11.5C9 10.12 10.12 9 11.5 9h9c1.38 0 2.5 1.12 2.5 2.5v6c0 1.38-1.12 2.5-2.5 2.5H15l-4 3.5V20h.5C10.12 20 9 18.88 9 17.5v-6z' fill='%23fafafa'/%3E%3Ccircle cx='14' cy='14.5' r='1.2' fill='%2318181b'/%3E%3Ccircle cx='18' cy='14.5' r='1.2' fill='%2318181b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span id="brand-logo" class="brand-logo-wrap" aria-hidden="true"></span>
+          <span class="brand-name">bubblenote</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button id="btn-help" class="icon-btn" title="Shortcuts & Tips" aria-label="Shortcuts & Tips">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
+          <button id="btn-theme-toggle" class="icon-btn" title="Toggle theme (Ctrl+Shift+L)" aria-label="Toggle theme">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button id="btn-sidebar-collapse" class="icon-btn" title="Toggle sidebar (Ctrl+\)" aria-label="Toggle sidebar">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M9 3v18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-quick-search" class="search-trigger">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="nav-section">
+        <button id="btn-daily-note" class="nav-item" type="button" title="Today's Daily Note (Ctrl+D)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="nav-label">Daily Note</span>
+          <span class="nav-count">Ctrl D</span>
+        </button>
+        <button class="nav-item active" data-view="all">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span class="nav-label">All Notes</span>
+          <span class="nav-count" id="count-all">0</span>
+        </button>
+        <button class="nav-item" data-view="pinned">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 17v5"></path>
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+          </svg>
+          <span class="nav-label">Pinned</span>
+          <span class="nav-count" id="count-pinned">0</span>
+        </button>
+        <button class="nav-item" data-view="trash">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+          <span class="nav-label">Trash</span>
+          <span class="nav-count" id="count-trash">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-header"><span>Folders</span></div>
+      <nav id="folder-list" class="nav-section scrollable-nav"></nav>
+      <button id="btn-new-folder" class="new-folder-btn">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>New Folder</span>
+      </button>
+
+      <div class="nav-group-header"><span>Tags</span></div>
+      <div id="tag-list" class="tag-cloud scrollable-nav"></div>
+    </aside>
+
+    <!-- Middle Column: Note List -->
+    <section id="note-list-pane" class="note-list-pane" aria-label="Notes">
+      <header class="pane-header">
+        <div class="pane-title-wrap">
+          <button id="btn-sidebar-expand" class="icon-btn hidden" title="Show sidebar (Ctrl+\)" aria-label="Show sidebar">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M9 3v18"></path>
+            </svg>
+          </button>
+          <h1 id="current-view-title" class="pane-title">All Notes</h1>
+        </div>
+        <div class="pane-header-actions">
+          <button id="btn-empty-trash" class="icon-btn danger hidden" title="Empty Trash" aria-label="Empty Trash">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+            </svg>
+          </button>
+          <button id="btn-new-note" class="primary-pill-btn" title="New Note (Ctrl+N)">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>New</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="inline-search-row">
+        <input id="inline-search" type="search" placeholder="Filter notes..." autocomplete="off" />
+        <button id="sort-trigger" type="button" class="dropdown-trigger" title="Sort notes" aria-haspopup="listbox">
+          <span id="sort-label">Recent</span>
+          <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 6.5L8 10l3.5-3.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="note-list" class="note-list" role="listbox" aria-label="Note list"></div>
+    </section>
+
+    <!-- Right Column: Editor -->
+    <main id="editor-pane" class="editor-pane" aria-label="Editor">
+      <!-- Compact Bubble Mode Strip (visible only in .bubble-mode) -->
+      <div class="bubble-bar">
+        <div class="bubble-bar-left">
+          <span id="bubble-logo" class="brand-logo-wrap" aria-hidden="true"></span>
+          <span class="bubble-badge">Bubble</span>
+        </div>
+        <div class="bubble-bar-actions">
+          <button id="btn-bubble-daily" class="icon-btn" title="Today's Daily Note" aria-label="Daily Note">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </button>
+          <button id="btn-bubble-new" class="icon-btn" title="New Note" aria-label="New Note">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+          <button id="btn-bubble-expand" class="icon-btn" title="Expand to full window" aria-label="Expand window">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="editor-empty-state" class="empty-state hidden">
+        <div id="empty-logo" class="empty-logo-wrap"></div>
+        <h2>No note selected</h2>
+        <p>Pick a note from the list, press <kbd>Ctrl N</kbd>, or drop a <code>.md</code> file here.</p>
+        <button id="btn-empty-new-note" class="primary-pill-btn">Create Note</button>
+      </div>
+
+      <div id="editor-container" class="editor-container">
+        <header class="editor-topbar">
+          <div class="editor-meta-left">
+            <button id="btn-history-back" class="icon-btn" title="Back (Alt+Left)" aria-label="Back" disabled>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button id="btn-history-forward" class="icon-btn" title="Forward (Alt+Right)" aria-label="Forward" disabled>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <button id="btn-focus-mode" class="icon-btn" title="Focus Mode (Ctrl+Shift+F)" aria-label="Toggle Focus Mode">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+            <button id="folder-trigger" type="button" class="dropdown-trigger" title="Move to folder" aria-haspopup="listbox">
+              <span id="folder-trigger-label">Inbox</span>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 6.5L8 10l3.5-3.5"></path>
+              </svg>
+            </button>
+            <span id="save-status" class="save-status">Saved</span>
+          </div>
+          <div class="editor-actions">
+            <button id="btn-restore-note" class="primary-pill-btn hidden" title="Restore from Trash">Restore</button>
+            <button id="btn-bubble-mode" class="icon-btn" title="Mini Floating Bubble (Always on Top)" aria-label="Mini Bubble Mode">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <rect x="11" y="11" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </button>
+            <button id="btn-pin-note" class="icon-btn" title="Pin note" aria-label="Pin note">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"></path>
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+              </svg>
+            </button>
+            <button id="btn-export-note" class="icon-btn" title="Export Markdown" aria-label="Export Markdown">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button id="btn-delete-note" class="icon-btn danger" title="Move to Trash" aria-label="Move to Trash">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Formatting Toolbar Strip -->
+        <div class="formatting-bar" role="toolbar" aria-label="Formatting">
+          <button class="fmt-btn" data-cmd="h1" title="Heading 1 (# + Space)">H1</button>
+          <button class="fmt-btn" data-cmd="h2" title="Heading 2 (## + Space)">H2</button>
+          <button class="fmt-btn" data-cmd="h3" title="Heading 3 (### + Space)">H3</button>
+          <span class="fmt-divider"></span>
+          <button class="fmt-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+          <button class="fmt-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+          <button class="fmt-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+          <button class="fmt-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+          <span class="fmt-divider"></span>
+          <button class="fmt-btn" data-cmd="insertUnorderedList" title="Bullet List (- + Space)">• List</button>
+          <button class="fmt-btn" data-cmd="insertOrderedList" title="Numbered List (1. + Space)">1. List</button>
+          <button class="fmt-btn" data-cmd="checklist" title="Checklist ([] + Space)">☑ Task</button>
+          <span class="fmt-divider"></span>
+          <button class="fmt-btn" data-cmd="blockquote" title="Quote (> + Space)">“ Quote</button>
+          <button class="fmt-btn" data-cmd="codeblock" title="Code Block (Ctrl+Enter to exit)">&lt;/&gt;</button>
+          <button class="fmt-btn" data-cmd="hr" title="Divider (--- + Space)">—</button>
+        </div>
+
+        <div class="editor-scroll">
+          <div id="editor-surface" class="editor-surface">
+            <input id="note-title-input" class="note-title-input" type="text" placeholder="Untitled" autocomplete="off" />
+            <div class="note-tags-row">
+              <div id="note-tags-pills" class="note-tags-pills"></div>
+              <input id="note-tag-input" class="note-tag-input" type="text" placeholder="+ Add tag..." autocomplete="off" />
+            </div>
+            <div id="note-editor" class="note-editor" contenteditable="true" spellcheck="true" data-placeholder="Start writing, type [[ to link a note, or Ctrl+V to paste a screenshot..."></div>
+          </div>
+        </div>
+
+        <footer class="editor-footer">
+          <span id="word-count">0 words</span>
+          <span id="task-progress-footer" class="task-progress hidden"></span>
+          <span id="note-updated">Just now</span>
+        </footer>
+      </div>
+
+      <!-- Drag & Drop Import Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-card">
+          <span id="drop-logo"></span>
+          <p>Drop <code>.md</code> or <code>.txt</code> to import note</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Wiki-link Autocomplete Popover -->
+  <div id="wiki-popover" class="dropdown-menu wiki-popover hidden" role="listbox"></div>
+
+  <!-- Custom Context Menu -->
+  <div id="context-menu" class="context-menu hidden" role="menu"></div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="command-palette-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="command-palette">
+      <div class="cp-input-wrap">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="cp-input" type="text" placeholder="Search notes or run a command..." autocomplete="off" />
+        <kbd>↑↓</kbd>
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cp-results" class="cp-results"></div>
+    </div>
+  </div>
+
+  <!-- Folder Modal (Create / Rename) -->
+  <div id="folder-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <h3 id="folder-modal-title" class="modal-title">New Folder</h3>
+      <input id="folder-modal-input" class="modal-input" type="text" placeholder="Folder name..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="folder-modal-cancel" class="modal-btn">Cancel</button>
+        <button id="folder-modal-save" class="primary-pill-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal settings-modal">
+      <div class="help-header">
+        <span id="settings-logo"></span>
+        <div>
+          <h3 class="modal-title">Settings <span class="version-badge">v2.0.0</span></h3>
+          <p class="modal-subtitle">Vault storage &amp; desktop behavior</p>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <label class="settings-label">Markdown Vault Folder</label>
+        <p id="settings-vault-path" class="settings-path">Not set (using local browser storage)</p>
+        <div class="settings-btn-row">
+          <button id="btn-choose-vault" class="primary-pill-btn">Choose Folder</button>
+          <button id="btn-reload-vault" class="modal-btn">Reload</button>
+          <button id="btn-migrate-vault" class="modal-btn hidden">Migrate Notes</button>
+        </div>
+      </div>
+
+      <div class="settings-section settings-toggle-row">
+        <div>
+          <label class="settings-label" for="toggle-close-tray">Close to System Tray</label>
+          <p class="settings-hint">Clicking X keeps bubblenote ready in the tray</p>
+        </div>
+        <input id="toggle-close-tray" type="checkbox" class="settings-checkbox" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="settings-modal-close" class="primary-pill-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help / Shortcuts Modal -->
+  <div id="help-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <div class="help-header">
+        <span id="help-logo"></span>
+        <div>
+          <h3 class="modal-title">bubblenote <span class="version-badge">v2.0.0</span></h3>
+          <p class="modal-subtitle">Shortcuts &amp; Quick Tips</p>
+        </div>
+      </div>
+      <div class="help-list">
+        <div class="help-row"><span>Command Palette</span><kbd>Ctrl + K</kbd></div>
+        <div class="help-row"><span>Daily Note</span><kbd>Ctrl + D</kbd></div>
+        <div class="help-row"><span>New Note</span><kbd>Ctrl + N</kbd></div>
+        <div class="help-row"><span>Focus / Zen Mode</span><kbd>Ctrl + Shift + F</kbd></div>
+        <div class="help-row"><span>Toggle Sidebar</span><kbd>Ctrl + \</kbd></div>
+        <div class="help-row"><span>Toggle Theme</span><kbd>Ctrl + Shift + L</kbd></div>
+        <div class="help-row"><span>Back / Forward</span><kbd>Alt + ← / →</kbd></div>
+        <div class="help-row"><span>Wiki-link / Screenshot</span><kbd>[[ · Ctrl + V</kbd></div>
+      </div>
+      <div class="modal-actions">
+        <button id="help-modal-close" class="primary-pill-btn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

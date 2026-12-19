@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "com.bubblenote.app",
+  "version": "2.0.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/dist/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "nativeAllowList": [
+    "app.*",
+    "os.*",
+    "window.*",
+    "filesystem.*",
+    "events.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "bubblenote",
+      "icon": "/icon.png",
+      "width": 1120,
+      "height": 740,
+      "minWidth": 280,
+      "minHeight": 260,
+      "center": true,
+      "resizable": true,
+      "enableInspector": false,
+      "injectGlobals": true,
+      "useSavedState": false
+    }
+  },
+  "cli": {
+    "binaryName": "bubblenote",
+    "resourcesPath": "/dist/",
+    "distributionPath": "/release/",
+    "binaryVersion": "5.5.0",
+    "clientVersion": "5.5.0"
+  }
+}
