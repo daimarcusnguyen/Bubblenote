@@ -23,8 +23,7 @@ grab `bubblenote-v2.0.0-win64.zip` from the [releases](../../releases) page on t
 
 make sure u extract all files into the same folder, keep `resources.neu` next to the `.exe` or it wont run
 
-windows might show a smartscreen warn![Uploading Screenshot 2026-12-19 150212.png…]()
-ing since the exe isnt signed, just click more info -> run anyway
+windows might show a smartscreen warning since the exe isnt signed, just click more info -> run anyway
 
 ## shortcuts
 - `Ctrl + K` - command palette / search
