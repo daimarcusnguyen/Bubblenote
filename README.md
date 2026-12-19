@@ -6,8 +6,6 @@ small local note app i made for windows because i wanted smth fast that saves on
 <img width="1366" height="728" alt="Screenshot 2026-12-19 150414" src="https://github.com/user-attachments/assets/3fe2e1fa-5b21-41c7-8868-9ca5742cb750" />
 <img width="1366" height="641" alt="Screenshot 2026-12-19 150328" src="https://github.com/user-attachments/assets/92ae24b1-8b20-41a0-9991-6ca420061613" />
 
-
-
 ## stuff it has rn
 - **bubble mode** - compact always-on-top floating window for quick notes while doing other stuff
 - **system tray** - optional close-to-tray so it stays ready without keeping a big window open
@@ -25,6 +23,16 @@ make sure u extract all files into the same folder, keep `resources.neu` next to
 
 windows might show a smartscreen warning since the exe isnt signed, just click more info -> run anyway
 
+## building from source
+clone the repo and install deps:
+
+```bash
+npm install
+npm run build
+```
+
+and use neutralinojs cli (`neu run` / `neu build`) to run or package the desktop app. check `package.json` for scripts
+
 ## shortcuts
 - `Ctrl + K` - command palette / search
 - `Ctrl + D` - daily note
@@ -36,7 +44,9 @@ windows might show a smartscreen warning since the exe isnt signed, just click m
 - `[[` / `Ctrl + V` - link note / paste screenshot
 
 ## mac & linux?
-honestly idk how to package or test it on mac and linux yet lol, still messing around trying to figure that out. so just win64 for now
+honestly idk how to package or test it on mac and linux yet lol, still figuring that out. since the source is up now, if anyone wants to try building it there feel free to send a PR
 
-## btw
-not uploading the source code here, just the builds. prob still has a few small bugs here and there, if smth breaks just open an issue and ill check it when i can
+## license
+open source under [GPL-3.0](LICENSE)
+
+copyright (c) 2026 daimarcusnguyen
